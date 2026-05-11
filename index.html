@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-<title>Defensa multas CABA · Federico Carlini</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Defensa — Federico Carlini</title>
 <style>
   :root {
     --ink: #1a1f2c;
@@ -14,207 +17,120 @@
     --card: #ffffff;
     --line: #e6e4dd;
     --accent: #134e4a;
+    --accent-h: #0f3a37;
     --warn: #b45309;
     --good: #166534;
     --bad: #991b1b;
   }
   * { box-sizing: border-box; }
   body { margin:0; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
-  header { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 28px; }
-  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
-  .sub { color: var(--muted); font-size: 14px; }
-  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:.02em; }
-  .badge.high { background:#dcfce7; color:var(--good); }
-  .badge.med { background:#fef3c7; color:var(--warn); }
-  .badge.crit { background:#fee2e2; color:var(--bad); }
-  .badge.cool { background:#dbeafe; color:#1e40af; }
-  h2 { font-size: 18px; margin: 32px 0 8px; }
-  h2 .num { color: var(--accent); font-feature-settings: "tnum"; margin-right: 6px; }
-  p { margin: 8px 0; }
-  .lead { font-size: 16px; color: var(--ink); }
-  ul { padding-left: 20px; }
-  .grid { display: grid; gap: 12px; }
-  .grid.cols2 { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 640px) { .grid.cols2 { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  .card h3 { margin: 0 0 4px; font-size: 15px; }
-  .card .desc { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
-  .card a.dl { display:inline-block; font-size: 13px; font-weight: 600; color: white; background: var(--accent); padding: 7px 12px; border-radius: 6px; text-decoration: none; }
-  .card a.dl:hover { background: #0f3a37; }
-  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 13px; }
-  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
-  th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-  td.num { font-feature-settings: "tnum"; text-align: right; }
-  .strip { background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; padding: 14px 16px; border-radius: 8px; font-size: 13.5px; margin: 16px 0; }
-  .strip b { color: #7c2d12; }
-  .strip.crit { background: #fee2e2; border-color: #fecaca; color: #7f1d1d; }
-  .strip.crit b { color: #7f1d1d; }
-  .quiet { color: var(--muted); font-size: 13px; }
-  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+  /* HERO */
+  .hero { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px 24px; margin-bottom: 18px; }
+  .hero h2 { font-size: 18px; margin: 0 0 14px; color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin: 0 0 22px; text-align: center; }
+  @media (max-width: 540px) { .stats { grid-template-columns: repeat(2,1fr); } }
+  .stat { background: #f3f4f6; border-radius: 8px; padding: 14px 6px; }
+  .stat .n { font-size: 32px; font-weight: 700; line-height: 1; color: var(--accent); font-feature-settings: "tnum"; }
+  .stat .l { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  .stat.warn .n { color: var(--warn); }
+  .stat.bad .n { color: var(--bad); }
+
+  .pitch { background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; padding: 12px 14px; border-radius: 8px; font-size: 14px; margin: 0 0 22px; }
+
+  .buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { flex: 1 1 auto; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 22px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .05s ease, background .12s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); color: white; }
+  .btn.primary:hover { background: var(--accent-h); }
+  .btn.secondary { background: white; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn.secondary:hover { background: #f0fdfa; }
+  .btn .icon { font-size: 18px; }
+
+  /* SECONDARY */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  details summary { font-size: 15px; font-weight: 600; cursor: pointer; color: var(--ink); list-style: none; padding: 4px 0; }
+  details summary::after { content: " ▾"; color: var(--muted); float: right; transition: transform .2s ease; }
+  details[open] summary::after { content: " ▴"; }
+  details summary::-webkit-details-marker { display: none; }
+  details .desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .list { margin: 14px 0 4px; display: grid; gap: 8px; }
+  .list a { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: #f9fafb; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 13.5px; }
+  .list a:hover { background: #f3f4f6; border-color: var(--accent); }
+  .list a .meta { color: var(--muted); font-size: 12px; }
+
+  footer { margin-top: 28px; color: var(--muted); font-size: 11.5px; text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header>
-  <h1>Defensa de multas CABA — Federico Carlini</h1>
-  <div class="sub">Generado el 2026-05-11 · 8 legajos resueltos + 15 actas pendientes · ~$1.900.000 expuestos</div>
-</header>
+  <h1>Defensa — Federico Carlini</h1>
+  <div class="sub">DNI 34.399.952 · Audiencia con Controlador de Faltas CABA</div>
 
-<p class="lead">
-Material para la audiencia con el Controlador Administrativo de Faltas. Bajá los archivos en este orden:
-<b>1) leé el RESUMEN</b>, <b>2) repasá el GUION</b>, <b>3) llevá impresos los 3 DESCARGOS</b> y los 8 PDFs de comprobante.
-</p>
+  <div class="hero">
+    <h2>Mi caso en 4 números</h2>
+    <div class="stats">
+      <div class="stat"><div class="n">23</div><div class="l">multas a mi nombre</div></div>
+      <div class="stat"><div class="n">20</div><div class="l">PRESCRIPTAS por Ley 451</div></div>
+      <div class="stat warn"><div class="n">2</div><div class="l">vigentes para discutir</div></div>
+      <div class="stat bad"><div class="n">1</div><div class="l">prescribe en 4 días</div></div>
+    </div>
 
-<div class="strip crit">
-  <b>⏰ TIMING CRÍTICO:</b> La acta más reciente del bloque B (Donado 3660) prescribe el <b>15/05/2026</b> — en 4 días.
-  Si podés esperar al <b>16/05/2026</b> para sacar turno con el Controlador, las 15 actas BOTI se caen TODAS por prescripción consumada.
-  NO respondas a BOTI con "Audiencia virtual" / "Audiencia presencial" hoy: cada elección puede interrumpir el plazo.
-</div>
+    <div class="pitch">
+      De $1.899.980 reclamados, $1.330.000 son sanciones <b>prescriptas</b>. Pido al/a Controlador/a que declare las 20 prescriptas, conceda vista de las 2 vigentes, y libre constancia para renovar mi licencia.
+    </div>
 
-<div class="strip">
-  <b>Estrategia de dos bloques:</b><br>
-  <b>Bloque A — 8 legajos resueltos ($1.9M):</b> prescripción de la <i>PENA</i> (sentencia firme hace más de 2 años en 6 de 8).<br>
-  <b>Bloque B — 15 actas BOTI pendientes ($0 hoy, $$$$ si las resuelven):</b> prescripción de la <i>ACCIÓN</i> (14 de 15 hechos &gt; 2 años).<br>
-  Si todo prospera, deuda final = <b>$0</b>.
-</div>
-
-<h2><span class="num">1.</span>Estrategia y guion</h2>
-<div class="grid">
-
-  <div class="card">
-    <h3>RESUMEN.md <span class="badge high">leer primero</span></h3>
-    <div class="desc">Mapa completo de los dos bloques (legajos resueltos + actas BOTI), tabla de prescripciones, decisión de timing, pronóstico y checklist de acciones previas a la audiencia.</div>
-    <a class="dl" href="RESUMEN.md">Descargar</a>
+    <div class="buttons">
+      <a class="btn primary" href="DEFENSA-FEDERICO-CARLINI.pdf?v=12may" target="_blank" rel="noopener">
+        <span class="icon">📄</span> Abrir defensa
+      </a>
+      <a class="btn secondary" href="DEFENSA-FEDERICO-CARLINI.pdf?v=12may" download>
+        <span class="icon">⬇</span> Descargar PDF
+      </a>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>GUION-AUDIENCIA.md <span class="badge high">leer antes de la audiencia</span></h3>
-    <div class="desc">Guion oral por bloques con frases tipo, objeciones que va a tirar el Controlador y la respuesta para cada una. Frases a usar y frases a evitar.</div>
-    <a class="dl" href="GUION-AUDIENCIA.md">Descargar</a>
-  </div>
+  <details>
+    <summary>Material de apoyo (solo si el Controlador lo pide)</summary>
+    <div class="desc">El documento de arriba alcanza para presentar el caso. Lo que sigue es el sustento documental detallado.</div>
 
-  <div class="card">
-    <h3>MENSAJE-BOTI.md</h3>
-    <div class="desc">Paso a paso para sacar por WhatsApp el detalle de cualquier acta nueva que aparezca.</div>
-    <a class="dl" href="MENSAJE-BOTI.md">Descargar</a>
-  </div>
+    <div class="list" style="margin-top: 16px;">
+      <strong style="font-size: 13px; color: var(--muted); margin-bottom: 2px;">Descargos formales detallados</strong>
+      <a href="01-06-PRESCRIPCION-pena.pdf" target="_blank" rel="noopener">Descargo prescripción de pena (6 legajos) <span class="meta">PDF</span></a>
+      <a href="ACTAS-BOTI-PRESCRIPCION-accion.pdf" target="_blank" rel="noopener">Descargo prescripción de acción (15 actas BOTI) <span class="meta">PDF</span></a>
+      <a href="07-08-vista-y-defensa.pdf" target="_blank" rel="noopener">Pedido de vista + defensa (2 legajos vigentes) <span class="meta">PDF</span></a>
+    </div>
 
-</div>
+    <div class="list" style="margin-top: 16px;">
+      <strong style="font-size: 13px; color: var(--muted); margin-bottom: 2px;">Comprobantes oficiales (portal CABA)</strong>
+      <a href="comprobante-01-K43602-2021.pdf" target="_blank" rel="noopener">Comprobante 01 · K43602-000/21 <span class="meta">$284.997 · 25/02/2022</span></a>
+      <a href="comprobante-02-K86137-2021.pdf" target="_blank" rel="noopener">Comprobante 02 · K86137-000/21 <span class="meta">$284.997 · 22/04/2022</span></a>
+      <a href="comprobante-03-N37455-2021.pdf" target="_blank" rel="noopener">Comprobante 03 · N37455-000/21 <span class="meta">$142.499 · 29/08/2022</span></a>
+      <a href="comprobante-04-B02899-2022.pdf" target="_blank" rel="noopener">Comprobante 04 · B02899-000/22 <span class="meta">$142.499 · 19/09/2022</span></a>
+      <a href="comprobante-05-K14129-2021.pdf" target="_blank" rel="noopener">Comprobante 05 · K14129-000/21 <span class="meta">$237.498 · 26/09/2022</span></a>
+      <a href="comprobante-06-L27667-2022.pdf" target="_blank" rel="noopener">Comprobante 06 · L27667-000/22 <span class="meta">$237.498 · 01/02/2023</span></a>
+      <a href="comprobante-07-O86340-2024.pdf" target="_blank" rel="noopener">Comprobante 07 · O86340-000/24 <span class="meta">$284.997 · 29/01/2025</span></a>
+      <a href="comprobante-08-L47989-2024.pdf" target="_blank" rel="noopener">Comprobante 08 · L47989-000/24 <span class="meta">$284.997 · 20/05/2025</span></a>
+    </div>
 
-<h2><span class="num">2.</span>Descargos formales (para presentar al Controlador)</h2>
-<div class="grid">
+    <div class="list" style="margin-top: 16px;">
+      <strong style="font-size: 13px; color: var(--muted); margin-bottom: 2px;">Capturas BOTI (las 15 actas pendientes)</strong>
+      <a href="IMG_8417.png" target="_blank" rel="noopener">Captura 1 — actas 1 a 3 <span class="meta">PNG</span></a>
+      <a href="IMG_8418.png" target="_blank" rel="noopener">Captura 2 — actas 3 a 4 <span class="meta">PNG</span></a>
+      <a href="IMG_8419.png" target="_blank" rel="noopener">Captura 3 — actas 5 a 7 <span class="meta">PNG</span></a>
+      <a href="IMG_8420.png" target="_blank" rel="noopener">Captura 4 — actas 8 a 9 <span class="meta">PNG</span></a>
+      <a href="IMG_8421.png" target="_blank" rel="noopener">Captura 5 — actas 10 a 12 <span class="meta">PNG</span></a>
+      <a href="IMG_8422.png" target="_blank" rel="noopener">Captura 6 — actas 13 a 15 <span class="meta">PNG</span></a>
+    </div>
+  </details>
 
-  <div class="card">
-    <h3>01-06-PRESCRIPCION-pena.md <span class="badge high">Bloque A · $1.330.000</span></h3>
-    <div class="desc">Cubre los 6 legajos resueltos que excedieron los 2 años desde la sentencia firme (K43602, K86137, N37455, B02899, K14129, L27667). Funda en Art. 15 Ley 451 y refuerza con la inexistencia de notificación fehaciente al domicilio.</div>
-    <a class="dl" href="01-06-PRESCRIPCION-pena.pdf">Descargar PDF</a>
-    <div class="meta">Antes de imprimir: completar email y teléfono.</div>
-  </div>
-
-  <div class="card">
-    <h3>ACTAS-BOTI-PRESCRIPCION-accion.md <span class="badge cool">Bloque B · 15 actas</span></h3>
-    <div class="desc">Pide al Controlador que declare prescripta la acción para las 15 actas pendientes (14 ya prescriptas + 1 a punto de). Incluye defensa subsidiaria por error de tipificación para las 9 multas de peaje AU Illia.</div>
-    <a class="dl" href="ACTAS-BOTI-PRESCRIPCION-accion.pdf">Descargar PDF</a>
-    <div class="meta">⚠️ Ideal presentar a partir del 16/05/2026.</div>
-  </div>
-
-  <div class="card">
-    <h3>07-08-vista-y-defensa.md <span class="badge med">Bloque A · $570.000</span></h3>
-    <div class="desc">Para los 2 legajos resueltos no prescriptos (O86340-000/24 y L47989-000/24). Pide vista del expediente, intima a la DGAI a acompañar certificado de homologación INTI y notificaciones; deja planteadas defensas subsidiarias por falta de prueba y vicios formales.</div>
-    <a class="dl" href="07-08-vista-y-defensa.pdf">Descargar PDF</a>
-    <div class="meta">Antes de imprimir: completar email y teléfono.</div>
-  </div>
-
-</div>
-
-<h2><span class="num">3.</span>Bloque A — 8 legajos resueltos</h2>
-<table>
-  <thead>
-    <tr><th>#</th><th>Legajo</th><th>Fecha emisión</th><th class="num">Días</th><th class="num">Importe</th><th>Estrategia</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1</td><td>K43602-000/21</td><td>25/02/2022</td><td class="num">1.537</td><td class="num">$284.997</td><td><span class="badge high">Prescripción pena</span></td></tr>
-    <tr><td>2</td><td>K86137-000/21</td><td>22/04/2022</td><td class="num">1.480</td><td class="num">$284.997</td><td><span class="badge high">Prescripción pena</span></td></tr>
-    <tr><td>3</td><td>N37455-000/21</td><td>29/08/2022</td><td class="num">1.351</td><td class="num">$142.499</td><td><span class="badge high">Prescripción pena</span></td></tr>
-    <tr><td>4</td><td>B02899-000/22</td><td>19/09/2022</td><td class="num">1.330</td><td class="num">$142.499</td><td><span class="badge high">Prescripción pena</span></td></tr>
-    <tr><td>5</td><td>K14129-000/21</td><td>26/09/2022</td><td class="num">1.323</td><td class="num">$237.498</td><td><span class="badge high">Prescripción pena</span></td></tr>
-    <tr><td>6</td><td>L27667-000/22</td><td>01/02/2023</td><td class="num">1.196</td><td class="num">$237.498</td><td><span class="badge high">Prescripción pena</span></td></tr>
-    <tr><td>7</td><td>O86340-000/24</td><td>29/01/2025</td><td class="num">467</td><td class="num">$284.997</td><td><span class="badge med">Vista + homologación</span></td></tr>
-    <tr><td>8</td><td>L47989-000/24</td><td>20/05/2025</td><td class="num">357</td><td class="num">$284.997</td><td><span class="badge med">Vista + homologación</span></td></tr>
-  </tbody>
-</table>
-
-<h2><span class="num">4.</span>Bloque B — 15 actas BOTI pendientes</h2>
-<table>
-  <thead>
-    <tr><th>#</th><th>Falta</th><th>Fecha hecho</th><th>Lugar</th><th>Días</th><th>Prescripción</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1</td><td>Exceso vel. 10-30%</td><td>15/05/2024</td><td>Av. Donado 3660 (desc.)</td><td class="num">726</td><td><span class="badge crit">en 4 días</span></td></tr>
-    <tr><td>2</td><td>Exceso vel. 10-30%</td><td>09/05/2024</td><td>Galván 3647 (asc.)</td><td class="num">732</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>3</td><td>Exceso vel. 0-10%</td><td>09/03/2024</td><td>Galván 3647 (asc.)</td><td class="num">793</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>4</td><td>Exceso vel. 10-30%</td><td>17/02/2024</td><td>Galván 3647 (asc.)</td><td class="num">813</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>5</td><td>Exceso vel. &gt;30% (140 km/h)</td><td>28/02/2022</td><td>Galván 3647 (asc.)</td><td class="num">1.533</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>6</td><td>Celular</td><td>08/06/2021</td><td>Gorriti 5417</td><td class="num">1.798</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>7</td><td>Forzar peaje</td><td>25/04/2021</td><td>P. Salguero - AU Illia Km 3.0</td><td class="num">1.842</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>8</td><td>Forzar peaje</td><td>11/04/2021</td><td>P. Salguero - AU Illia Km 3.0</td><td class="num">1.856</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>9</td><td>Forzar peaje</td><td>07/02/2021</td><td>P. Salguero - AU Illia Km 3.0</td><td class="num">1.919</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>10</td><td>Forzar peaje</td><td>31/01/2021</td><td>P. Salguero - AU Illia Km 3.0</td><td class="num">1.926</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>11</td><td>Forzar peaje</td><td>18/01/2021</td><td>P. Salguero - AU Illia Km 3.0</td><td class="num">1.939</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>12</td><td>Forzar peaje</td><td>16/01/2021</td><td>P. Salguero - AU Illia Km 3.0</td><td class="num">1.941</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>13</td><td>Forzar peaje</td><td>09/01/2021</td><td>P. Salguero - AU Illia Km 3.0</td><td class="num">1.948</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>14</td><td>Forzar peaje</td><td>07/01/2021</td><td>P. Salguero - AU Illia Km 3.0</td><td class="num">1.950</td><td><span class="badge high">SÍ</span></td></tr>
-    <tr><td>15</td><td>Forzar peaje</td><td>13/11/2020</td><td>P. Sarmiento - AU Illia Km 4.0</td><td class="num">2.005</td><td><span class="badge high">SÍ</span></td></tr>
-  </tbody>
-</table>
-
-<h2><span class="num">5.</span>Material de fondo</h2>
-<div class="grid cols2">
-
-  <div class="card">
-    <h3>legajos/INDEX.md</h3>
-    <div class="desc">Análisis técnico de los 8 legajos resueltos. Detalle de las 14 actas, prefijos (Q/I/G), cómputo de prescripción.</div>
-    <a class="dl" href="INDEX.md">Descargar</a>
-  </div>
-
-  <div class="card">
-    <h3>legajos/ACTAS-BOTI.md</h3>
-    <div class="desc">Análisis técnico de las 15 actas BOTI. Patrones (peajes Illia, cinemómetro Galván) y notas operativas de timing.</div>
-    <a class="dl" href="ACTAS-BOTI.md">Descargar</a>
-  </div>
-
-</div>
-
-<h2><span class="num">6.</span>Evidencia — comprobantes del portal CABA</h2>
-<div class="grid cols2">
-  <div class="card"><h3>Comprobante 01 · K43602-000/21</h3><div class="desc">4 actas Q · $284.997 · emisión 25/02/2022 · ctrl. 94</div><a class="dl" href="comprobante-01-K43602-2021.pdf">Descargar PDF</a></div>
-  <div class="card"><h3>Comprobante 02 · K86137-000/21</h3><div class="desc">2 actas Q · $284.997 · emisión 22/04/2022 · ctrl. 316</div><a class="dl" href="comprobante-02-K86137-2021.pdf">Descargar PDF</a></div>
-  <div class="card"><h3>Comprobante 03 · N37455-000/21</h3><div class="desc">1 acta Q · $142.498,50 · emisión 29/08/2022 · ctrl. 94</div><a class="dl" href="comprobante-03-N37455-2021.pdf">Descargar PDF</a></div>
-  <div class="card"><h3>Comprobante 04 · B02899-000/22</h3><div class="desc">1 acta Q · $142.498,50 · emisión 19/09/2022 · ctrl. 94</div><a class="dl" href="comprobante-04-B02899-2022.pdf">Descargar PDF</a></div>
-  <div class="card"><h3>Comprobante 05 · K14129-000/21</h3><div class="desc">1 acta Q + 1 acta I · $237.497,50 · emisión 26/09/2022 · ctrl. 94</div><a class="dl" href="comprobante-05-K14129-2021.pdf">Descargar PDF</a></div>
-  <div class="card"><h3>Comprobante 06 · L27667-000/22</h3><div class="desc">1 acta Q · $237.497,50 · emisión 01/02/2023 · ctrl. 316</div><a class="dl" href="comprobante-06-L27667-2022.pdf">Descargar PDF</a></div>
-  <div class="card"><h3>Comprobante 07 · O86340-000/24</h3><div class="desc">2 actas G · $284.997 · emisión 29/01/2025 · ctrl. 316</div><a class="dl" href="comprobante-07-O86340-2024.pdf">Descargar PDF</a></div>
-  <div class="card"><h3>Comprobante 08 · L47989-000/24</h3><div class="desc">2 actas G · $284.997 · emisión 20/05/2025 · ctrl. 316</div><a class="dl" href="comprobante-08-L47989-2024.pdf">Descargar PDF</a></div>
-</div>
-
-<h2><span class="num">7.</span>Evidencia BOTI — capturas de pantalla</h2>
-<div class="grid cols2">
-  <div class="card"><h3>IMG_8417.png</h3><div class="desc">Actas 1 a 3 (excesos de velocidad 2024)</div><a class="dl" href="IMG_8417.png">Descargar</a></div>
-  <div class="card"><h3>IMG_8418.png</h3><div class="desc">Actas 3 a 4 + menú BOTI</div><a class="dl" href="IMG_8418.png">Descargar</a></div>
-  <div class="card"><h3>IMG_8419.png</h3><div class="desc">Actas 5 a 7 (exceso 140 km/h, celular, primer peaje)</div><a class="dl" href="IMG_8419.png">Descargar</a></div>
-  <div class="card"><h3>IMG_8420.png</h3><div class="desc">Actas 8 a 9 (peajes)</div><a class="dl" href="IMG_8420.png">Descargar</a></div>
-  <div class="card"><h3>IMG_8421.png</h3><div class="desc">Actas 10 a 12 (peajes)</div><a class="dl" href="IMG_8421.png">Descargar</a></div>
-  <div class="card"><h3>IMG_8422.png</h3><div class="desc">Actas 13 a 15 (peajes)</div><a class="dl" href="IMG_8422.png">Descargar</a></div>
-</div>
-
-<footer>
-  Material confidencial — solo para uso del titular y sus asesores. No es asesoramiento legal profesional;
-  para los montos en juego conviene una consulta de control con un abogado matriculado en CABA con experiencia en faltas.
-  Página marcada noindex para evitar indexación por buscadores; aún así, evitá publicar el link en redes.
-</footer>
+  <footer>
+    Material confidencial — uso del titular y sus asesores. No constituye asesoramiento legal profesional.
+  </footer>
 
 </div>
 </body>
