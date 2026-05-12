@@ -6,8 +6,6 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <title>Defensa — Federico Carlini</title>
 <style>
   :root {
@@ -21,16 +19,24 @@
     --warn: #b45309;
     --good: #166534;
     --bad: #991b1b;
+    --alert: #dc2626;
   }
   * { box-sizing: border-box; }
   body { margin:0; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 60px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; }
   h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -.01em; }
-  .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+  /* ALERT BANNER */
+  .alert-banner { background: #fef2f2; border: 1.5px solid #fecaca; color: #7f1d1d; padding: 16px 18px; border-radius: 10px; margin-bottom: 18px; }
+  .alert-banner h3 { margin: 0 0 6px; font-size: 16px; color: #b91c1c; }
+  .alert-banner p { margin: 4px 0; font-size: 13.5px; }
+  .alert-banner ul { margin: 6px 0 0 18px; padding: 0; font-size: 13.5px; }
+  .alert-banner li { margin: 3px 0; }
 
   /* HERO */
-  .hero { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px 24px; margin-bottom: 18px; }
-  .hero h2 { font-size: 18px; margin: 0 0 14px; color: var(--ink); }
+  .hero { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 22px; margin-bottom: 14px; }
+  .hero h2 { font-size: 18px; margin: 0 0 14px; }
   .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin: 0 0 22px; text-align: center; }
   @media (max-width: 540px) { .stats { grid-template-columns: repeat(2,1fr); } }
   .stat { background: #f3f4f6; border-radius: 8px; padding: 14px 6px; }
@@ -38,22 +44,24 @@
   .stat .l { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
   .stat.warn .n { color: var(--warn); }
   .stat.bad .n { color: var(--bad); }
+  .stat.alert .n { color: var(--alert); }
 
   .pitch { background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; padding: 12px 14px; border-radius: 8px; font-size: 14px; margin: 0 0 22px; }
 
   .buttons { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { flex: 1 1 auto; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 22px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .05s ease, background .12s ease; }
-  .btn:active { transform: translateY(1px); }
+  .btn { flex: 1 1 auto; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 22px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; }
   .btn.primary { background: var(--accent); color: white; }
   .btn.primary:hover { background: var(--accent-h); }
   .btn.secondary { background: white; color: var(--accent); border: 1.5px solid var(--accent); }
   .btn.secondary:hover { background: #f0fdfa; }
+  .btn.tertiary { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+  .btn.tertiary:hover { background: #fee2e2; }
   .btn .icon { font-size: 18px; }
 
   /* SECONDARY */
   details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
   details summary { font-size: 15px; font-weight: 600; cursor: pointer; color: var(--ink); list-style: none; padding: 4px 0; }
-  details summary::after { content: " ▾"; color: var(--muted); float: right; transition: transform .2s ease; }
+  details summary::after { content: " ▾"; color: var(--muted); float: right; }
   details[open] summary::after { content: " ▴"; }
   details summary::-webkit-details-marker { display: none; }
   details .desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
@@ -62,6 +70,11 @@
   .list a:hover { background: #f3f4f6; border-color: var(--accent); }
   .list a .meta { color: var(--muted); font-size: 12px; }
 
+  .checklist { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 14px 16px; border-radius: 8px; margin: 14px 0; }
+  .checklist h3 { margin: 0 0 8px; font-size: 14.5px; color: #065f46; }
+  .checklist ol { margin: 4px 0 0 20px; padding: 0; font-size: 13.5px; }
+  .checklist li { margin: 4px 0; }
+
   footer { margin-top: 28px; color: var(--muted); font-size: 11.5px; text-align: center; }
 </style>
 </head>
@@ -69,55 +82,93 @@
 <div class="wrap">
 
   <h1>Defensa — Federico Carlini</h1>
-  <div class="sub">DNI 34.399.952 · Audiencia con Controlador de Faltas CABA</div>
+  <div class="sub">DNI 34.399.952 · Actualizado 13/05/2026 con audiencia frustrada del 12/05</div>
+
+  <div class="alert-banner">
+    <h3>⚠️ AUDIENCIA FRUSTRADA 12/05/2026 — Cambia la estrategia</h3>
+    <p>Ayer me convocaron a audiencia virtual a las 15:45 h. Me conecté al link. <b>NADIE del Estado se presentó.</b> El sistema dictó automáticamente una "resolución" y reimprimió los 8 comprobantes ($1.899.980). Esto es una <b>nulidad absoluta</b> por violación del derecho de defensa (Art. 18 CN, Art. 13 CCABA, Arts. 19/20 Ley 1217).</p>
+    <p><b>Hoy 13/05 voy a presentar el escrito de nulidad en mesa de entradas DGAI:</b></p>
+    <ul>
+      <li>📍 Av. Regimiento de Patricios 65, CABA</li>
+      <li>🕐 De 8 a 13 h o de 14 a 19 h</li>
+      <li>📄 Exigir cargo con fecha y número de presentación</li>
+      <li>🚫 NO pagar nada antes del 19/05 (vencimiento de los comprobantes nuevos)</li>
+    </ul>
+  </div>
 
   <div class="hero">
-    <h2>Mi caso en 4 números</h2>
+    <h2>El caso en 4 números</h2>
     <div class="stats">
-      <div class="stat"><div class="n">23</div><div class="l">multas a mi nombre</div></div>
-      <div class="stat"><div class="n">20</div><div class="l">PRESCRIPTAS por Ley 451</div></div>
+      <div class="stat alert"><div class="n">NULA</div><div class="l">la "resolución" del 12/05</div></div>
+      <div class="stat"><div class="n">20</div><div class="l">de 23 multas PRESCRIPTAS</div></div>
       <div class="stat warn"><div class="n">2</div><div class="l">vigentes para discutir</div></div>
-      <div class="stat bad"><div class="n">1</div><div class="l">prescribe en 4 días</div></div>
+      <div class="stat bad"><div class="n">$0</div><div class="l">a pagar (si todo prospera)</div></div>
     </div>
 
     <div class="pitch">
-      De $1.899.980 reclamados, $1.330.000 son sanciones <b>prescriptas</b>. Pido al/a Controlador/a que declare las 20 prescriptas, conceda vista de las 2 vigentes, y libre constancia para renovar mi licencia.
+      <b>Estrategia:</b> primero pido nulidad de la audiencia frustrada. Subsidiariamente, prescripción de las 20 multas (6 legajos por Art. 34, 14 actas por Art. 15 + Ley 24.449). Y vista para las 2 restantes (homologación INTI).
     </div>
 
     <div class="buttons">
-      <a class="btn primary" href="DEFENSA-FEDERICO-CARLINI.pdf?v=12may" target="_blank" rel="noopener">
-        <span class="icon">📄</span> Abrir defensa
+      <a class="btn primary" href="DEFENSA-FEDERICO-CARLINI.pdf?v=13may" target="_blank" rel="noopener">
+        <span class="icon">📄</span> Defensa unificada
       </a>
-      <a class="btn secondary" href="DEFENSA-FEDERICO-CARLINI.pdf?v=12may" download>
-        <span class="icon">⬇</span> Descargar PDF
+      <a class="btn tertiary" href="NULIDAD-AUDIENCIA-FRUSTRADA.pdf?v=13may" target="_blank" rel="noopener">
+        <span class="icon">⚖️</span> Nulidad (extendido)
+      </a>
+      <a class="btn secondary" href="DEFENSA-FEDERICO-CARLINI.pdf?v=13may" download>
+        <span class="icon">⬇</span> Descargar
       </a>
     </div>
   </div>
 
+  <div class="checklist">
+    <h3>✅ Pasos para hoy (13/05/2026)</h3>
+    <ol>
+      <li>Imprimí 3 copias de <b>DEFENSA-FEDERICO-CARLINI.pdf</b> (la unificada).</li>
+      <li>Imprimí 3 copias de <b>NULIDAD-AUDIENCIA-FRUSTRADA.pdf</b> (el escrito formal).</li>
+      <li>Imprimí: la captura del chat BOTI del 12/05 + el comprobante <code>reimpresionComprobantes.do.pdf</code> que te mandó BOTI.</li>
+      <li>Andá a Regimiento de Patricios 65.</li>
+      <li>Presentá todo por mesa de entradas. Exigí <b>cargo con sello, fecha y número</b>.</li>
+      <li>Si no quieren recibir: pedí que conste el motivo por escrito. NO te vayas sin algo escrito.</li>
+      <li>NO contestes más a BOTI. NO pagues los comprobantes.</li>
+    </ol>
+  </div>
+
   <details>
-    <summary>Material de apoyo (solo si el Controlador lo pide)</summary>
-    <div class="desc">El documento de arriba alcanza para presentar el caso. Lo que sigue es el sustento documental detallado.</div>
+    <summary>Evidencia del 12/05 — audiencia frustrada</summary>
+    <div class="desc">La prueba documental del vicio procesal. Llevá esto impreso a la mesa de entradas.</div>
+    <div class="list" style="margin-top: 12px;">
+      <a href="wsap-2026-05-12.jpeg" target="_blank" rel="noopener">Chat con BOTI del 12/05/2026 (audiencia frustrada) <span class="meta">JPEG</span></a>
+      <a href="reimpresionComprobantes-12-05-2026.pdf" target="_blank" rel="noopener">Comprobantes reimpresos el 12/05 (usuario MBUSTAMANTE) <span class="meta">PDF · $1.899.980</span></a>
+    </div>
+  </details>
 
-    <div class="list" style="margin-top: 16px;">
-      <strong style="font-size: 13px; color: var(--muted); margin-bottom: 2px;">Descargos formales detallados</strong>
-      <a href="01-06-PRESCRIPCION-pena.pdf" target="_blank" rel="noopener">Descargo prescripción de pena (6 legajos) <span class="meta">PDF</span></a>
-      <a href="ACTAS-BOTI-PRESCRIPCION-accion.pdf" target="_blank" rel="noopener">Descargo prescripción de acción (15 actas BOTI) <span class="meta">PDF</span></a>
-      <a href="07-08-vista-y-defensa.pdf" target="_blank" rel="noopener">Pedido de vista + defensa (2 legajos vigentes) <span class="meta">PDF</span></a>
+  <details>
+    <summary>Material de apoyo (si lo piden)</summary>
+    <div class="desc">Descargos individuales por bloque y comprobantes originales del portal.</div>
+
+    <div class="list" style="margin-top: 14px;">
+      <strong style="font-size: 13px; color: var(--muted); margin-bottom: 2px;">Descargos formales individuales</strong>
+      <a href="NULIDAD-AUDIENCIA-FRUSTRADA.pdf" target="_blank" rel="noopener">Nulidad audiencia frustrada 12/05 <span class="meta">PDF · principal</span></a>
+      <a href="01-06-PRESCRIPCION-pena.pdf" target="_blank" rel="noopener">Prescripción de pena (6 legajos viejos) <span class="meta">PDF</span></a>
+      <a href="ACTAS-BOTI-PRESCRIPCION-accion.pdf" target="_blank" rel="noopener">Prescripción de acción (15 actas BOTI) <span class="meta">PDF</span></a>
+      <a href="07-08-vista-y-defensa.pdf" target="_blank" rel="noopener">Vista + defensa (2 legajos 2024-2025) <span class="meta">PDF</span></a>
     </div>
 
-    <div class="list" style="margin-top: 16px;">
-      <strong style="font-size: 13px; color: var(--muted); margin-bottom: 2px;">Comprobantes oficiales (portal CABA)</strong>
-      <a href="comprobante-01-K43602-2021.pdf" target="_blank" rel="noopener">Comprobante 01 · K43602-000/21 <span class="meta">$284.997 · 25/02/2022</span></a>
-      <a href="comprobante-02-K86137-2021.pdf" target="_blank" rel="noopener">Comprobante 02 · K86137-000/21 <span class="meta">$284.997 · 22/04/2022</span></a>
-      <a href="comprobante-03-N37455-2021.pdf" target="_blank" rel="noopener">Comprobante 03 · N37455-000/21 <span class="meta">$142.499 · 29/08/2022</span></a>
-      <a href="comprobante-04-B02899-2022.pdf" target="_blank" rel="noopener">Comprobante 04 · B02899-000/22 <span class="meta">$142.499 · 19/09/2022</span></a>
-      <a href="comprobante-05-K14129-2021.pdf" target="_blank" rel="noopener">Comprobante 05 · K14129-000/21 <span class="meta">$237.498 · 26/09/2022</span></a>
-      <a href="comprobante-06-L27667-2022.pdf" target="_blank" rel="noopener">Comprobante 06 · L27667-000/22 <span class="meta">$237.498 · 01/02/2023</span></a>
-      <a href="comprobante-07-O86340-2024.pdf" target="_blank" rel="noopener">Comprobante 07 · O86340-000/24 <span class="meta">$284.997 · 29/01/2025</span></a>
-      <a href="comprobante-08-L47989-2024.pdf" target="_blank" rel="noopener">Comprobante 08 · L47989-000/24 <span class="meta">$284.997 · 20/05/2025</span></a>
+    <div class="list" style="margin-top: 14px;">
+      <strong style="font-size: 13px; color: var(--muted); margin-bottom: 2px;">Comprobantes originales (portal CABA, anteriores al 12/05)</strong>
+      <a href="comprobante-01-K43602-2021.pdf" target="_blank" rel="noopener">Comp. 01 · K43602-000/21 <span class="meta">$284.997 · 25/02/2022</span></a>
+      <a href="comprobante-02-K86137-2021.pdf" target="_blank" rel="noopener">Comp. 02 · K86137-000/21 <span class="meta">$284.997 · 22/04/2022</span></a>
+      <a href="comprobante-03-N37455-2021.pdf" target="_blank" rel="noopener">Comp. 03 · N37455-000/21 <span class="meta">$142.499 · 29/08/2022</span></a>
+      <a href="comprobante-04-B02899-2022.pdf" target="_blank" rel="noopener">Comp. 04 · B02899-000/22 <span class="meta">$142.499 · 19/09/2022</span></a>
+      <a href="comprobante-05-K14129-2021.pdf" target="_blank" rel="noopener">Comp. 05 · K14129-000/21 <span class="meta">$237.498 · 26/09/2022</span></a>
+      <a href="comprobante-06-L27667-2022.pdf" target="_blank" rel="noopener">Comp. 06 · L27667-000/22 <span class="meta">$237.498 · 01/02/2023</span></a>
+      <a href="comprobante-07-O86340-2024.pdf" target="_blank" rel="noopener">Comp. 07 · O86340-000/24 <span class="meta">$284.997 · 29/01/2025</span></a>
+      <a href="comprobante-08-L47989-2024.pdf" target="_blank" rel="noopener">Comp. 08 · L47989-000/24 <span class="meta">$284.997 · 20/05/2025</span></a>
     </div>
 
-    <div class="list" style="margin-top: 16px;">
+    <div class="list" style="margin-top: 14px;">
       <strong style="font-size: 13px; color: var(--muted); margin-bottom: 2px;">Capturas BOTI (las 15 actas pendientes)</strong>
       <a href="IMG_8417.png" target="_blank" rel="noopener">Captura 1 — actas 1 a 3 <span class="meta">PNG</span></a>
       <a href="IMG_8418.png" target="_blank" rel="noopener">Captura 2 — actas 3 a 4 <span class="meta">PNG</span></a>
